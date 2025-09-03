@@ -1,0 +1,105 @@
+openapi: "3.1.0"
+info:
+  title: STD24086 - Final exam
+  description: "This is a specification of STD24086"
+  version: "1.0.0"
+servers:
+  - url: http://localhost:8000
+paths:
+  /ping:
+    get:
+      responses:
+        '200':
+          description: pong
+
+  /cars:
+    post:
+      responses:
+        '201':
+          description: Car created successfully
+        '400':
+          description: Car already exists
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Car'
+    get:
+      responses:
+        '200':
+          description: A list of cars
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Car'
+  /cars/{id}:
+    get:
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A single car
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Car'
+        '404':
+          description: Car not found
+
+  /cars/{id}/characteristics:
+    put:
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: string
+      responses:
+        '200':
+          description: Car characteristics updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Car'
+        '404':
+          description: Car not found
+
+
+components:
+  schemas:
+    Car:
+      type: object
+      properties:
+        identifier:
+          type: string
+        brand:
+          type: string
+        model:
+          type: string
+        characteristics:
+          type: array
+          items:
+            type: string
+      required:
+        - identifier
+        - brand
+        - model
+        - characteristics
+        
+        
+
